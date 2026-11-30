@@ -1,0 +1,57 @@
+.pf-table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  background: var(--pf-surface);
+}
+
+.pf-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--pf-text);
+  font-size: 14px;
+}
+
+.pf-table-caption {
+  padding: 14px 16px 4px;
+  color: var(--pf-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: start;
+}
+
+.pf-table th,
+.pf-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--pf-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.pf-table th {
+  color: var(--pf-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pf-table :where(th, td)[data-align="end"] {
+  text-align: end;
+}
+
+.pf-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pf-table tbody tr:hover:not(.pf-table-empty) {
+  background: color-mix(in srgb, var(--pf-accent) 4%, var(--pf-surface));
+}
+
+.pf-table-empty td {
+  padding: 28px 16px;
+  color: var(--pf-muted);
+  text-align: center;
+}

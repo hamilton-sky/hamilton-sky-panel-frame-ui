@@ -1,10 +1,12 @@
 import {
   useId,
+  type AriaAttributes,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
 } from "react";
 import { mergeAriaDescriptionIds } from "./aria.js";
 
@@ -63,6 +65,56 @@ export function Alert({
   );
 }
 
+type FieldOwnProps = {
+  label: string;
+  hint?: string;
+  error?: string;
+  id?: string;
+};
+
+/** Hint and error text under a field, with the ids its control points to. */
+export function FieldMessages({
+  hint,
+  hintId,
+  error,
+  errorId,
+}: {
+  hint?: string;
+  hintId?: string;
+  error?: string;
+  errorId?: string;
+}) {
+  return (
+    <>
+      {hint ? (
+        <span className="pf-field-hint" id={hintId}>
+          {hint}
+        </span>
+      ) : null}
+      {error ? (
+        <span className="pf-field-error" id={errorId}>
+          {error}
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+function controlAria(
+  fieldProps: { "aria-describedby"?: string },
+  ariaDescribedBy: string | undefined,
+  error: string | undefined,
+  ariaInvalid: AriaAttributes["aria-invalid"],
+) {
+  return {
+    "aria-describedby": mergeAriaDescriptionIds(
+      fieldProps["aria-describedby"],
+      ariaDescribedBy,
+    ),
+    "aria-invalid": error ? true : ariaInvalid,
+  };
+}
+
 export function Field({
   label,
   hint,
@@ -94,16 +146,12 @@ export function Field({
         "aria-describedby": describedBy,
         "aria-invalid": error ? true : undefined,
       })}
-      {hint ? (
-        <span className="pf-field-hint" id={hintId}>
-          {hint}
-        </span>
-      ) : null}
-      {error ? (
-        <span className="pf-field-error" id={errorId}>
-          {error}
-        </span>
-      ) : null}
+      <FieldMessages
+        hint={hint}
+        hintId={hintId}
+        error={error}
+        errorId={errorId}
+      />
     </label>
   );
 }
@@ -117,24 +165,41 @@ export function TextField({
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
   ...inputProps
-}: Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & {
-  label: string;
-  hint?: string;
-  error?: string;
-  id?: string;
-}) {
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & FieldOwnProps) {
   return (
     <Field label={label} hint={hint} error={error} id={id}>
       {(fieldProps) => (
         <input
           {...fieldProps}
           {...inputProps}
-          aria-describedby={mergeAriaDescriptionIds(
-            fieldProps["aria-describedby"],
-            ariaDescribedBy,
-          )}
-          aria-invalid={error ? true : ariaInvalid}
+          {...controlAria(fieldProps, ariaDescribedBy, error, ariaInvalid)}
           className={`pf-input ${className}`.trim()}
+        />
+      )}
+    </Field>
+  );
+}
+
+export function TextArea({
+  label,
+  hint,
+  error,
+  id,
+  className = "",
+  rows = 4,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
+  ...textareaProps
+}: Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> & FieldOwnProps) {
+  return (
+    <Field label={label} hint={hint} error={error} id={id}>
+      {(fieldProps) => (
+        <textarea
+          {...fieldProps}
+          {...textareaProps}
+          rows={rows}
+          {...controlAria(fieldProps, ariaDescribedBy, error, ariaInvalid)}
+          className={`pf-input pf-textarea ${className}`.trim()}
         />
       )}
     </Field>
@@ -151,24 +216,15 @@ export function SelectField({
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
   ...selectProps
-}: Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> & {
-  label: string;
-  hint?: string;
-  error?: string;
-  id?: string;
-  children: ReactNode;
-}) {
+}: Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> &
+  FieldOwnProps & { children: ReactNode }) {
   return (
     <Field label={label} hint={hint} error={error} id={id}>
       {(fieldProps) => (
         <select
           {...fieldProps}
           {...selectProps}
-          aria-describedby={mergeAriaDescriptionIds(
-            fieldProps["aria-describedby"],
-            ariaDescribedBy,
-          )}
-          aria-invalid={error ? true : ariaInvalid}
+          {...controlAria(fieldProps, ariaDescribedBy, error, ariaInvalid)}
           className={`pf-input pf-select ${className}`.trim()}
         >
           {children}

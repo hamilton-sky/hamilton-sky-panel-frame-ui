@@ -240,3 +240,152 @@
     opacity: 0.55;
   }
 }
+
+.pf-checkbox-field {
+  display: grid;
+  gap: 5px;
+}
+
+.pf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--pf-text);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.pf-checkbox-input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--pf-accent);
+  cursor: pointer;
+}
+
+.pf-checkbox-input:disabled,
+.pf-checkbox-input:disabled + .pf-checkbox-label {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pf-checkbox-input[aria-invalid="true"] {
+  outline: 2px solid var(--pf-danger);
+  outline-offset: 2px;
+}
+
+.pf-checkbox-field .pf-field-hint,
+.pf-checkbox-field .pf-field-error {
+  padding-inline-start: 27px;
+}
+
+.pf-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.pf-description-list {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-md);
+  background: var(--pf-surface);
+}
+
+.pf-description-item {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-description-item:last-child {
+  border-bottom: 0;
+}
+
+.pf-description-item dt {
+  color: var(--pf-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pf-description-item dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--pf-text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pf-pagination-status {
+  color: var(--pf-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pf-form {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+}
+
+.pf-form-fields {
+  display: grid;
+  gap: 16px;
+}
+
+.pf-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-form[aria-busy="true"] .pf-form-fields {
+  opacity: 0.7;
+}
+
+.pf-filter-bar {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.pf-filter-bar-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pf-filter-bar-fields {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pf-filter-bar-fields > * {
+  flex: 1 1 180px;
+}
+
+.pf-filter-bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .pf-description-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
