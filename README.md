@@ -117,9 +117,39 @@ const initialThemeScript = getThemeBootstrapScript(themePersistence);
 
 `Tooltip` supports a help-button trigger, a wrapper around existing content, or a `triggerProps` button for integrations that need to preserve their own event handlers and attributes.
 
+## Lists, details and forms
+
+`Table` renders rows from a column list. Each column reads `row[key]` unless it has a `cell` renderer; booleans show as Yes or No, and an empty list shows the `empty` message in one full-width row. Pair it with `Pagination` (pass `pageCount`, or `hasNext` when the total is unknown) and a `FilterBar` above it.
+
+```tsx
+import { Checkbox, FilterBar, Form, Pagination, Table, TextArea, TextField } from "panel-frame-ui";
+
+<FilterBar label="Filter items" actions={<Button type="submit">Apply</Button>}>
+  <TextField label="Name contains" name="q" />
+</FilterBar>
+<Table
+  caption="Items"
+  columns={[
+    { key: "name", header: "Name" },
+    { key: "stock", header: "Stock", align: "end" },
+  ]}
+  rows={items}
+  rowKey={(item) => item.id}
+/>
+<Pagination page={page} pageCount={pages} onPageChange={setPage} />
+
+<Form error={serverError} busy={saving} onSubmit={save} actions={<Button type="submit">Save</Button>}>
+  <TextField label="Name" name="name" />
+  <TextArea label="Notes" name="notes" />
+  <Checkbox label="Active" name="active" />
+</Form>
+```
+
+`Form` shows a form-level error (for example a 400 or 409 response) above its fields. `DescriptionList` lays out label and value pairs for a detail page. `Checkbox` and `TextArea` take the same `label`, `hint` and `error` props as `TextField`.
+
 ## Components
 
-The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `SelectField`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, and `getThemeBootstrapScript`.
+The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, and `getThemeBootstrapScript`.
 
 React and React DOM are peer dependencies. The package does not depend on Next.js; pass framework links as React children in the app-owned navigation.
 
