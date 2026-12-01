@@ -43,7 +43,6 @@ export type PanelFrameLabels = {
   /** Palette names that are plain words; proper names (Nord, Dracula...) stay as they are. */
   paletteSolarizedLight: string;
   palettePaper: string;
-  paletteDawn: string;
   paletteMint: string;
 };
 
@@ -82,7 +81,6 @@ const en: PanelFrameLabels = {
   paletteLight: "Light palette",
   paletteSolarizedLight: "Solarized Light",
   palettePaper: "Paper",
-  paletteDawn: "Dawn",
   paletteMint: "Mint",
 };
 
@@ -121,7 +119,6 @@ const he: PanelFrameLabels = {
   paletteLight: "ערכת צבעים בהירה",
   paletteSolarizedLight: "Solarized בהיר",
   palettePaper: "נייר",
-  paletteDawn: "שחר",
   paletteMint: "מנטה",
 };
 
@@ -160,7 +157,6 @@ const ar: PanelFrameLabels = {
   paletteLight: "لوحة الألوان الفاتحة",
   paletteSolarizedLight: "Solarized فاتح",
   palettePaper: "ورق",
-  paletteDawn: "فجر",
   paletteMint: "نعناع",
 };
 
@@ -199,7 +195,6 @@ const ru: PanelFrameLabels = {
   paletteLight: "Светлая палитра",
   paletteSolarizedLight: "Solarized светлая",
   palettePaper: "Бумага",
-  paletteDawn: "Рассвет",
   paletteMint: "Мята",
 };
 
@@ -238,7 +233,6 @@ const es: PanelFrameLabels = {
   paletteLight: "Paleta clara",
   paletteSolarizedLight: "Solarized claro",
   palettePaper: "Papel",
-  paletteDawn: "Amanecer",
   paletteMint: "Menta",
 };
 

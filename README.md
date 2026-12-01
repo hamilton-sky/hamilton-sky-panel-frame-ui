@@ -117,7 +117,7 @@ const initialThemeScript = getThemeBootstrapScript(themePersistence);
 
 ### Color palettes
 
-`PaletteProvider` keeps a preferred dark palette and a preferred light palette, and shows the one for the mode the theme is in, so the light and dark switch moves between them. The package ships ten palettes: Nord, Mocha, Solarized, Dracula and Rosé Pine (dark), and Solarized Light, Latte, Paper, Dawn and Mint (light). Each sets the `--pf-*` tokens through `--pf-palette-*` colours in `styles/palettes.css`, with text kept at 4.5:1 or better. `PalettePicker` renders each mode as a group of swatches, and `getPaletteBootstrapScript` applies the saved palette before paint; run it after the theme script, with the same options as the provider.
+`PaletteProvider` keeps a preferred dark palette and a preferred light palette, and shows the one for the mode the theme is in, so the light and dark switch moves between them. The package ships ten palettes: Nord, Mocha, Solarized, Dracula and Rosé Pine (dark), and Solarized Light, Latte, Paper, Rosé Pine Dawn and Mint (light). Each sets the `--pf-*` tokens through `--pf-palette-*` colours in `styles/palettes.css`, with text kept at 4.5:1 or better. `PalettePicker` renders each mode as a group of swatches, and `getPaletteBootstrapScript` applies the saved palette before paint; run it after the theme script, with the same options as the provider.
 
 Pass the app's own look as `own` palettes, with `preview` colours for their swatches. They are offered first and chosen by default, and choosing one leaves `<html>` without `data-palette`, so the app's own styles apply. An app with its own tokens can map them from the `--pf-palette-*` colours under `:root[data-palette]`.
 

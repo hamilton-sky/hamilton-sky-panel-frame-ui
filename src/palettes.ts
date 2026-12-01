@@ -58,13 +58,13 @@ const PROPER_NAMES: Partial<Record<BuiltInPaletteId, string>> = {
   solarized: "Solarized",
   dracula: "Dracula",
   "rose-pine": "Rosé Pine",
+  "rose-pine-dawn": "Rosé Pine Dawn",
   latte: "Latte",
 };
 
 const WORD_NAMES: Partial<Record<BuiltInPaletteId, keyof PanelFrameLabels>> = {
   "solarized-light": "paletteSolarizedLight",
   paper: "palettePaper",
-  "rose-pine-dawn": "paletteDawn",
   mint: "paletteMint",
 };
 
