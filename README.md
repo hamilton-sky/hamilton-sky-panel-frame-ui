@@ -115,6 +115,30 @@ const initialThemeScript = getThemeBootstrapScript(themePersistence);
 </ThemeProvider>;
 ```
 
+### Color palettes
+
+`PaletteProvider` keeps a preferred dark palette and a preferred light palette, and shows the one for the mode the theme is in, so the light and dark switch moves between them. The package ships ten palettes: Nord, Mocha, Solarized, Dracula and Rosé Pine (dark), and Solarized Light, Latte, Paper, Dawn and Mint (light). Each sets the `--pf-*` tokens through `--pf-palette-*` colours in `styles/palettes.css`, with text kept at 4.5:1 or better. `PalettePicker` renders each mode as a group of swatches, and `getPaletteBootstrapScript` applies the saved palette before paint; run it after the theme script, with the same options as the provider.
+
+Pass the app's own look as `own` palettes, with `preview` colours for their swatches. They are offered first and chosen by default, and choosing one leaves `<html>` without `data-palette`, so the app's own styles apply. An app with its own tokens can map them from the `--pf-palette-*` colours under `:root[data-palette]`.
+
+```tsx
+import { PalettePicker, PaletteProvider, ThemeProvider } from "panel-frame-ui";
+
+const own = [
+  { id: "night", mode: "dark", name: "Night", preview: nightColors },
+  { id: "day", mode: "light", name: "Day", preview: dayColors },
+] as const;
+
+<ThemeProvider persistence={themePersistence}>
+  <PaletteProvider
+    own={own}
+    persistence={{ type: "localStorage", key: "my-app-palette" }}
+  >
+    <PalettePicker />
+  </PaletteProvider>
+</ThemeProvider>;
+```
+
 `Tooltip` supports a help-button trigger, a wrapper around existing content, or a `triggerProps` button for integrations that need to preserve their own event handlers and attributes.
 
 ## Lists, details and forms
@@ -217,7 +241,7 @@ Outside React, `messages.translate(language, key, values)` does the same. Show p
 
 ## Components
 
-The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, `getThemeBootstrapScript`, `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect`, `getLanguageBootstrapScript`, `createMessages`, and `useMessages`.
+The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, `getThemeBootstrapScript`, `PaletteProvider`, `PalettePicker`, `usePalette`, `getPaletteBootstrapScript`, `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect`, `getLanguageBootstrapScript`, `createMessages`, and `useMessages`.
 
 React and React DOM are peer dependencies. The package does not depend on Next.js; pass framework links as React children in the app-owned navigation.
 

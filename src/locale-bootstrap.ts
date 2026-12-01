@@ -1,3 +1,4 @@
+import { readStoredScript } from "./internal/read-stored-script.js";
 import { directionOf } from "./languages.js";
 import type { LanguagePersistence } from "./locale-provider.js";
 
@@ -26,16 +27,8 @@ export function getLanguageBootstrapScript(
   return `(() => {
   const config = ${config};
   const offered = config.languages;
-  let choice = null;
-  try {
-    if (config.persistence.type === "localStorage") {
-      choice = localStorage.getItem(config.persistence.key);
-    } else if (config.persistence.type === "cookie") {
-      const prefix = encodeURIComponent(config.persistence.name) + "=";
-      const entry = document.cookie.split(";").map((item) => item.trim()).find((item) => item.startsWith(prefix));
-      choice = entry ? decodeURIComponent(entry.slice(prefix.length)) : null;
-    }
-  } catch {}
+  ${readStoredScript}
+  let choice = stored;
   if (!choice || !offered.includes(choice)) {
     choice = null;
     if (config.detect) {
