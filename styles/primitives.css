@@ -74,22 +74,23 @@
   line-height: 1.2;
 }
 
+/* The alert tones carry .pf-alert too, so they win over the base .pf-alert rule below. */
 .pf-badge-success,
-.pf-alert-success {
+.pf-alert.pf-alert-success {
   border-color: color-mix(in srgb, var(--pf-success) 22%, var(--pf-border));
   color: var(--pf-success);
   background: var(--pf-success-surface);
 }
 
 .pf-badge-warning,
-.pf-alert-warning {
+.pf-alert.pf-alert-warning {
   border-color: color-mix(in srgb, var(--pf-warning) 22%, var(--pf-border));
   color: var(--pf-warning);
   background: var(--pf-warning-surface);
 }
 
 .pf-badge-danger,
-.pf-alert-error {
+.pf-alert.pf-alert-error {
   border-color: color-mix(in srgb, var(--pf-danger) 24%, var(--pf-border));
   color: var(--pf-danger);
   background: var(--pf-danger-surface);
