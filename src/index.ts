@@ -47,6 +47,39 @@ export {
   type FilterBarProps,
   type FormProps,
 } from "./form.js";
+export { builtInLabels, labelsFor, type PanelFrameLabels } from "./labels.js";
+export {
+  describeLanguage,
+  directionOf,
+  matchLanguage,
+  type LanguageInfo,
+  type TextDirection,
+} from "./languages.js";
+export { getLanguageBootstrapScript } from "./locale-bootstrap.js";
+export {
+  LocaleProvider,
+  defaultLanguagePersistence,
+  useLocale,
+  type LanguagePersistence,
+  type LocaleContextValue,
+  type LocaleProviderProps,
+} from "./locale-provider.js";
+export {
+  LanguageControl,
+  LanguageSelect,
+  type LanguageSelectProps,
+} from "./language-select.js";
+export {
+  createMessages,
+  useMessages,
+  type Message,
+  type MessageCatalog,
+  type Messages,
+  type MessageValues,
+  type PluralMessage,
+  type Translate,
+} from "./messages.js";
+export type { ChoicePersistence } from "./persistence.js";
 export { getThemeBootstrapScript } from "./theme-bootstrap.js";
 export { ThemeControl, ThemeProvider, useTheme } from "./theme-provider.js";
 export type { ThemePersistence, ThemeSystemMode } from "./theme-types.js";

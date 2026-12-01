@@ -9,6 +9,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import {
+  readStoredChoice,
+  saveStoredChoice,
+} from "./internal/stored-choice.js";
+import { useLocale } from "./locale-provider.js";
 import { ThemeSelect, type ThemeChoice } from "./theme-select.js";
 import type { ThemePersistence, ThemeSystemMode } from "./theme-types.js";
 
@@ -28,26 +33,8 @@ function isThemeChoice(value: string | null | undefined): value is ThemeChoice {
 }
 
 function readTheme(persistence: ThemePersistence): ThemeChoice | null {
-  try {
-    if (persistence.type === "localStorage") {
-      const stored = window.localStorage.getItem(persistence.key);
-      return isThemeChoice(stored) ? stored : null;
-    }
-    if (persistence.type === "cookie") {
-      const prefix = `${encodeURIComponent(persistence.name)}=`;
-      const entry = document.cookie
-        .split(";")
-        .map((item) => item.trim())
-        .find((item) => item.startsWith(prefix));
-      const stored = entry
-        ? decodeURIComponent(entry.slice(prefix.length))
-        : null;
-      return isThemeChoice(stored) ? stored : null;
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  const stored = readStoredChoice(persistence);
+  return isThemeChoice(stored) ? stored : null;
 }
 
 function applyTheme(theme: ThemeChoice, systemMode: ThemeSystemMode) {
@@ -58,21 +45,6 @@ function applyTheme(theme: ThemeChoice, systemMode: ThemeSystemMode) {
         : "light"
       : theme;
   document.documentElement.dataset.theme = applied;
-}
-
-function saveTheme(theme: ThemeChoice, persistence: ThemePersistence) {
-  try {
-    if (persistence.type === "localStorage") {
-      window.localStorage.setItem(persistence.key, theme);
-    } else if (persistence.type === "cookie") {
-      const secure = window.location.protocol === "https:" ? "; Secure" : "";
-      const maxAge = persistence.maxAge ?? 31_536_000;
-      // biome-ignore lint/suspicious/noDocumentCookie: This synchronous fallback works in browsers without the Cookie Store API.
-      document.cookie = `${encodeURIComponent(persistence.name)}=${encodeURIComponent(theme)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
-    }
-  } catch {
-    // The selected theme still applies for this page when storage is unavailable.
-  }
 }
 
 export function ThemeProvider({
@@ -126,7 +98,7 @@ export function ThemeProvider({
       setThemeState(nextTheme);
       applyTheme(nextTheme, systemMode);
       onThemeChange?.(nextTheme);
-      saveTheme(nextTheme, persistence);
+      saveStoredChoice(persistence, nextTheme);
     },
     [onThemeChange, persistence, systemMode],
   );
@@ -146,17 +118,18 @@ export function useTheme() {
 }
 
 export function ThemeControl({
-  label = "Theme",
+  label,
   className = "",
 }: {
   label?: string;
   className?: string;
 }) {
   const { theme, setTheme } = useTheme();
+  const { labels } = useLocale();
   return (
     <ThemeSelect
       className={className}
-      label={label}
+      label={label ?? labels.theme}
       onChange={setTheme}
       value={theme}
     />

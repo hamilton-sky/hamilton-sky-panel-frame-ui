@@ -17,7 +17,7 @@ export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 export type LogicalTooltipPlacement = TooltipPlacement | "start" | "end";
 
 /** True when the element's computed text direction is right to left. */
-export function isRightToLeft(element: Element | null | undefined): boolean {
+function isRightToLeft(element: Element | null | undefined): boolean {
   if (!element) return false;
   return window.getComputedStyle(element).direction === "rtl";
 }

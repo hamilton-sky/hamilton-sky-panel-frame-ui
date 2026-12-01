@@ -12,6 +12,8 @@ import {
   type ReactNode,
 } from "react";
 import { useSelectPosition } from "./internal/useFloatingPosition.js";
+import { fillTemplate } from "./internal/template.js";
+import { useLocale } from "./locale-provider.js";
 
 export type SelectOption = {
   value: string;
@@ -64,7 +66,7 @@ export function Select({
   defaultValue,
   onValueChange,
   label,
-  placeholder = "Choose an option",
+  placeholder: placeholderProp,
   name,
   form,
   id,
@@ -82,6 +84,8 @@ export function Select({
 }: SelectProps) {
   const generatedId = useId();
   const triggerId = id ?? `${generatedId}-trigger`;
+  const { labels, language } = useLocale();
+  const placeholder = placeholderProp ?? labels.chooseOption;
   const labelId = `${triggerId}-label`;
   const valueId = `${triggerId}-value`;
   const listboxId = `${triggerId}-listbox`;
@@ -267,7 +271,16 @@ export function Select({
   const popup =
     open && position && typeof document !== "undefined" ? (
       <section
-        aria-label={`${typeof label === "string" ? label : (ariaLabel ?? "Select")} options`}
+        aria-label={fillTemplate(
+          labels.selectOptions,
+          {
+            label:
+              typeof label === "string"
+                ? label
+                : (ariaLabel ?? labels.selectDefaultName),
+          },
+          language,
+        )}
         className="pf-select-popup"
         style={{
           left: position.left,

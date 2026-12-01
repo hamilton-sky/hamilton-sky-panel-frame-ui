@@ -1,6 +1,5 @@
-export type ThemePersistence =
-  | { type: "localStorage"; key: string }
-  | { type: "cookie"; name: string; maxAge?: number }
-  | { type: "none" };
+import type { ChoicePersistence } from "./persistence.js";
+
+export type ThemePersistence = ChoicePersistence;
 
 export type ThemeSystemMode = "system" | "resolved";

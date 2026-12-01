@@ -7,6 +7,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { useLocale } from "./locale-provider.js";
 import { Button, type ButtonVariant } from "./primitives.js";
 
 export type DialogProps = {
@@ -33,11 +34,12 @@ export function Dialog({
   role = "dialog",
   className = "",
   showCloseButton = false,
-  closeButtonLabel = "Close dialog",
+  closeButtonLabel,
   closeOnBackdrop = true,
   "aria-busy": ariaBusy,
   initialFocusRef,
 }: DialogProps) {
+  const { labels } = useLocale();
   const generatedId = useId();
   const titleId = `${generatedId}-title`;
   const descriptionId = `${generatedId}-description`;
@@ -104,7 +106,7 @@ export function Dialog({
           </div>
           {showCloseButton ? (
             <button
-              aria-label={closeButtonLabel}
+              aria-label={closeButtonLabel ?? labels.closeDialog}
               className="pf-dialog-close"
               onClick={() => onOpenChange(false)}
               type="button"
@@ -137,7 +139,7 @@ export type ConfirmDialogProps = Omit<DialogProps, "children" | "role"> & {
 
 export function ConfirmDialog({
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel,
   confirmVariant = "danger",
   confirmDisabled = false,
   cancelDisabled = false,
@@ -146,6 +148,7 @@ export function ConfirmDialog({
   onOpenChange,
   ...dialogProps
 }: ConfirmDialogProps) {
+  const { labels } = useLocale();
   function cancel() {
     onCancel?.();
     onOpenChange(false);
@@ -155,7 +158,7 @@ export function ConfirmDialog({
     <Dialog {...dialogProps} onOpenChange={onOpenChange} role="alertdialog">
       <div className="pf-dialog-actions">
         <Button disabled={cancelDisabled} onClick={cancel} variant="secondary">
-          {cancelLabel}
+          {cancelLabel ?? labels.cancel}
         </Button>
         <Button
           disabled={confirmDisabled}

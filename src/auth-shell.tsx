@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import { useLocale } from "./locale-provider.js";
 
 export type AuthShellProps = {
   brand: ReactNode;
@@ -15,6 +16,7 @@ export function AuthShell({
   children,
   footer,
 }: AuthShellProps) {
+  const { labels } = useLocale();
   return (
     <main className="pf-auth-shell">
       <div className="pf-auth-layout">
@@ -23,7 +25,7 @@ export function AuthShell({
           <div className="pf-auth-aside-content">{aside}</div>
           {footer ? <div className="pf-auth-aside-footer">{footer}</div> : null}
         </aside>
-        <section aria-label="Account access" className="pf-auth-main">
+        <section aria-label={labels.accountAccess} className="pf-auth-main">
           {utility ? <div className="pf-auth-utility">{utility}</div> : null}
           <div className="pf-auth-content">{children}</div>
         </section>

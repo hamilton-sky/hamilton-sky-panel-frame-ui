@@ -1,4 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import { fillTemplate } from "./internal/template.js";
+import { useLocale } from "./locale-provider.js";
 import { Button } from "./primitives.js";
 
 export type DescriptionItem = { label: ReactNode; value: ReactNode };
@@ -38,31 +40,39 @@ export function Pagination({
   pageCount,
   hasNext,
   onPageChange,
-  label = "Pagination",
+  label,
   className = "",
 }: PaginationProps) {
+  const { labels, language } = useLocale();
   const canGoNext =
     pageCount !== undefined ? page < pageCount : Boolean(hasNext);
   return (
-    <nav aria-label={label} className={`pf-pagination ${className}`.trim()}>
+    <nav
+      aria-label={label ?? labels.pagination}
+      className={`pf-pagination ${className}`.trim()}
+    >
       <Button
         variant="secondary"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
-        Previous
+        {labels.previousPage}
       </Button>
       <span className="pf-pagination-status" aria-live="polite">
         {pageCount !== undefined
-          ? `Page ${page} of ${pageCount}`
-          : `Page ${page}`}
+          ? fillTemplate(
+              labels.pageStatus,
+              { page, count: pageCount },
+              language,
+            )
+          : fillTemplate(labels.pageNumber, { page }, language)}
       </span>
       <Button
         variant="secondary"
         disabled={!canGoNext}
         onClick={() => onPageChange(page + 1)}
       >
-        Next
+        {labels.nextPage}
       </Button>
     </nav>
   );

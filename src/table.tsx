@@ -1,4 +1,6 @@
 import type { HTMLAttributes, Key, ReactNode } from "react";
+import type { PanelFrameLabels } from "./labels.js";
+import { useLocale } from "./locale-provider.js";
 
 export type TableColumn<Row> = {
   /** Stable id for the column. Also the default property read from each row. */
@@ -23,10 +25,14 @@ export type TableProps<Row> = Omit<
   empty?: ReactNode;
 };
 
-function defaultCell<Row>(row: Row, key: string): ReactNode {
+function defaultCell<Row>(
+  row: Row,
+  key: string,
+  labels: PanelFrameLabels,
+): ReactNode {
   const value = (row as Record<string, unknown>)[key];
   if (value === null || value === undefined) return "";
-  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "boolean") return value ? labels.yes : labels.no;
   return String(value);
 }
 
@@ -36,10 +42,11 @@ export function Table<Row>({
   rowKey,
   caption,
   hideCaption = false,
-  empty = "Nothing here yet.",
+  empty,
   className = "",
   ...tableProps
 }: TableProps<Row>) {
+  const { labels } = useLocale();
   return (
     <div className="pf-table-wrap">
       <table className={`pf-table ${className}`.trim()} {...tableProps}>
@@ -64,7 +71,7 @@ export function Table<Row>({
         <tbody>
           {rows.length === 0 ? (
             <tr className="pf-table-empty">
-              <td colSpan={columns.length}>{empty}</td>
+              <td colSpan={columns.length}>{empty ?? labels.emptyTable}</td>
             </tr>
           ) : (
             rows.map((row) => (
@@ -73,7 +80,7 @@ export function Table<Row>({
                   <td key={column.key} data-align={column.align ?? "start"}>
                     {column.cell
                       ? column.cell(row)
-                      : defaultCell(row, column.key)}
+                      : defaultCell(row, column.key, labels)}
                   </td>
                 ))}
               </tr>
