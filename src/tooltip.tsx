@@ -19,7 +19,7 @@ import { mergeAriaDescriptionIds } from "./aria.js";
 import { mergeRefs } from "./internal/mergeRefs.js";
 import {
   useTooltipPosition,
-  type TooltipPlacement,
+  type LogicalTooltipPlacement,
 } from "./internal/useFloatingPosition.js";
 
 type TriggerProps = {
@@ -39,7 +39,8 @@ type TooltipProps = {
   content?: ReactNode;
   label?: string;
   children?: ReactNode;
-  placement?: TooltipPlacement;
+  /** `start` and `end` follow the text direction. */
+  placement?: LogicalTooltipPlacement;
   targetElement?: "span" | "div";
   targetClassName?: string;
   wrapperClassName?: string;

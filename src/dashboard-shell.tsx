@@ -167,7 +167,7 @@ export function DashboardShell({
         tabIndex={-1}
       >
         <div className="pf-sidebar-brand">
-          <Tooltip label={sidebarBrandLabel} placement="right">
+          <Tooltip label={sidebarBrandLabel} placement="end">
             <button
               aria-controls="pf-dashboard-sidebar"
               aria-expanded={isMobile ? mobileOpen : sidebarVisible}

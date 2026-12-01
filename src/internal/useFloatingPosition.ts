@@ -13,6 +13,25 @@ export type SelectPopupPosition = {
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
+/** A placement that follows the text direction: `start` is left in LTR and right in RTL. */
+export type LogicalTooltipPlacement = TooltipPlacement | "start" | "end";
+
+/** True when the element's computed text direction is right to left. */
+export function isRightToLeft(element: Element | null | undefined): boolean {
+  if (!element) return false;
+  return window.getComputedStyle(element).direction === "rtl";
+}
+
+/** Turns `start` and `end` into the physical side for the element's text direction. */
+export function resolvePlacement(
+  placement: LogicalTooltipPlacement,
+  rtl: boolean,
+): TooltipPlacement {
+  if (placement === "start") return rtl ? "right" : "left";
+  if (placement === "end") return rtl ? "left" : "right";
+  return placement;
+}
+
 export type TooltipPosition = {
   left: number;
   top: number;
@@ -156,7 +175,9 @@ export function useSelectPosition({
       56,
       Math.min(desiredHeight, openAbove ? above : below),
     );
-    const preferredLeft = align === "end" ? rect.right - width : rect.left;
+    // `start` and `end` follow the trigger's text direction, so an RTL menu lines up on the right.
+    const alignRight = (align === "end") !== isRightToLeft(trigger);
+    const preferredLeft = alignRight ? rect.right - width : rect.left;
     const left = clampToViewport(preferredLeft, width, window.innerWidth);
     setPosition({
       left,
@@ -190,20 +211,24 @@ export function useTooltipPosition({
   tooltipRef,
 }: {
   visible: boolean;
-  placement: TooltipPlacement;
+  placement: LogicalTooltipPlacement;
   triggerRef: RefObject<HTMLElement | null>;
   tooltipRef: RefObject<HTMLElement | null>;
 }): TooltipPosition {
   const [position, setPosition] = useState<TooltipPosition>({
     left: 0,
     top: 0,
-    placement,
+    placement: resolvePlacement(placement, false),
   });
 
   const updatePosition = useCallback(() => {
     const target = triggerRef.current?.getBoundingClientRect();
     const bubble = tooltipRef.current?.getBoundingClientRect();
     if (!target || !bubble) return;
+    const preferred = resolvePlacement(
+      placement,
+      isRightToLeft(triggerRef.current),
+    );
     const gap = 8;
     const availableSpace: Record<TooltipPlacement, number> = {
       top: target.top - VIEWPORT_EDGE - gap,
@@ -224,9 +249,9 @@ export function useTooltipPosition({
       right: "left",
     };
     const candidates = [
-      placement,
-      opposite[placement],
-      ...(placement === "top" || placement === "bottom"
+      preferred,
+      opposite[preferred],
+      ...(preferred === "top" || preferred === "bottom"
         ? (["right", "left"] as const)
         : (["top", "bottom"] as const)),
     ];

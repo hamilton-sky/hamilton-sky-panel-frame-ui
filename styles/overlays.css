@@ -61,7 +61,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  margin: -5px -7px 0 0;
+  margin-block: -5px 0;
+  margin-inline: 0 -7px;
   border: 0;
   border-radius: 50%;
   color: var(--pf-muted);

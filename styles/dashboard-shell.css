@@ -16,7 +16,7 @@
   position: fixed;
   z-index: 100;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   padding: 10px 14px;
   border-radius: var(--pf-radius-sm);
   color: var(--pf-accent-contrast);
@@ -40,7 +40,7 @@
   flex-direction: column;
   padding: 20px 14px 14px;
   overflow-y: auto;
-  border-right: 1px solid var(--pf-border);
+  border-inline-end: 1px solid var(--pf-border);
   color: var(--pf-text);
   background: var(--pf-surface);
 }
@@ -62,7 +62,7 @@
   color: inherit;
   background: transparent;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -249,7 +249,7 @@
 }
 
 .pf-toolbar-title {
-  margin-right: auto;
+  margin-inline-end: auto;
   color: var(--pf-muted);
   font-size: 13px;
   font-weight: 650;
@@ -267,7 +267,7 @@
   width: 100%;
   border: 0;
   font: inherit;
-  text-align: left;
+  text-align: start;
   background: transparent;
   cursor: pointer;
 }

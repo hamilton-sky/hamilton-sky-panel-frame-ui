@@ -31,7 +31,7 @@
   background: var(--pf-surface);
   font: inherit;
   font-size: 14px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     background-color var(--pf-motion-fast) ease,
@@ -161,7 +161,7 @@
   background: transparent;
   font: inherit;
   font-size: 13px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -202,7 +202,7 @@
 
 .pf-select-check {
   flex: 0 0 auto;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--pf-accent);
 }
 
