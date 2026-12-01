@@ -80,6 +80,25 @@ export {
   type Translate,
 } from "./messages.js";
 export type { ChoicePersistence } from "./persistence.js";
+export { getPaletteBootstrapScript } from "./palette-bootstrap.js";
+export { PalettePicker } from "./palette-picker.js";
+export {
+  PaletteProvider,
+  usePalette,
+  type PaletteContextValue,
+  type PaletteProviderProps,
+} from "./palette-provider.js";
+export {
+  builtInPalettes,
+  defaultPalettePersistence,
+  paletteName,
+  type BuiltInPaletteId,
+  type Palette,
+  type PaletteChoice,
+  type PaletteMode,
+  type PalettePersistence,
+  type PalettePreview,
+} from "./palettes.js";
 export { getThemeBootstrapScript } from "./theme-bootstrap.js";
 export { ThemeControl, ThemeProvider, useTheme } from "./theme-provider.js";
 export type { ThemePersistence, ThemeSystemMode } from "./theme-types.js";

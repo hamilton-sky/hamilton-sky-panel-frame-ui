@@ -1,0 +1,323 @@
+/*
+ * Named colour palettes (Nord, Mocha, Dracula, Solarized and friends). A palette sets the
+ * --pf-palette-* colours on any element with its data-palette; on <html> they also drive the
+ * --pf-* tokens below. PaletteProvider sets data-palette on <html> only for these built-in
+ * palettes: an app's own look leaves it unset, so the app's styles apply. Text and muted text
+ * keep 4.5:1 on every background, as does on-accent on accent (tests/palettes.test.tsx).
+ */
+
+[data-palette="nord"] {
+  color-scheme: dark;
+  --pf-palette-deep: #242933;
+  --pf-palette-background: #2e3440;
+  --pf-palette-surface: #3b4252;
+  --pf-palette-raised: #434c5e;
+  --pf-palette-text: #eceff4;
+  --pf-palette-muted: #d8dee9;
+  --pf-palette-border: #4c566a;
+  --pf-palette-accent: #88c0d0;
+  --pf-palette-on-accent: #2e3440;
+  --pf-palette-blue: #81a1c1;
+  --pf-palette-green: #a3be8c;
+  --pf-palette-red: #d87b84;
+  --pf-palette-yellow: #ebcb8b;
+  --pf-palette-extra: #b48ead;
+}
+
+[data-palette="mocha"] {
+  color-scheme: dark;
+  --pf-palette-deep: #181825;
+  --pf-palette-background: #1e1e2e;
+  --pf-palette-surface: #313244;
+  --pf-palette-raised: #45475a;
+  --pf-palette-text: #cdd6f4;
+  --pf-palette-muted: #bac2de;
+  --pf-palette-border: #45475a;
+  --pf-palette-accent: #cba6f7;
+  --pf-palette-on-accent: #1e1e2e;
+  --pf-palette-blue: #89b4fa;
+  --pf-palette-green: #a6e3a1;
+  --pf-palette-red: #f38ba8;
+  --pf-palette-yellow: #f9e2af;
+  --pf-palette-extra: #94e2d5;
+}
+
+[data-palette="solarized"] {
+  color-scheme: dark;
+  --pf-palette-deep: #00212b;
+  --pf-palette-background: #002b36;
+  --pf-palette-surface: #073642;
+  --pf-palette-raised: #0d4250;
+  --pf-palette-text: #fdf6e3;
+  --pf-palette-muted: #a3b0b0;
+  --pf-palette-border: #586e75;
+  --pf-palette-accent: #3996dd;
+  --pf-palette-on-accent: #002b36;
+  --pf-palette-blue: #2aa198;
+  --pf-palette-green: #859900;
+  --pf-palette-red: #e8524f;
+  --pf-palette-yellow: #b58900;
+  --pf-palette-extra: #8287d6;
+}
+
+[data-palette="dracula"] {
+  color-scheme: dark;
+  --pf-palette-deep: #191a21;
+  --pf-palette-background: #282a36;
+  --pf-palette-surface: #343746;
+  --pf-palette-raised: #44475a;
+  --pf-palette-text: #f8f8f2;
+  --pf-palette-muted: #bfc1d4;
+  --pf-palette-border: #44475a;
+  --pf-palette-accent: #bd93f9;
+  --pf-palette-on-accent: #282a36;
+  --pf-palette-blue: #8be9fd;
+  --pf-palette-green: #50fa7b;
+  --pf-palette-red: #ff5555;
+  --pf-palette-yellow: #f1fa8c;
+  --pf-palette-extra: #ffb86c;
+}
+
+[data-palette="rose-pine"] {
+  color-scheme: dark;
+  --pf-palette-deep: #12111a;
+  --pf-palette-background: #191724;
+  --pf-palette-surface: #1f1d2e;
+  --pf-palette-raised: #26233a;
+  --pf-palette-text: #e0def4;
+  --pf-palette-muted: #c4c0d9;
+  --pf-palette-border: #403d52;
+  --pf-palette-accent: #c4a7e7;
+  --pf-palette-on-accent: #191724;
+  --pf-palette-blue: #9ccfd8;
+  --pf-palette-green: #56a37a;
+  --pf-palette-red: #eb6f92;
+  --pf-palette-yellow: #f6c177;
+  --pf-palette-extra: #ebbcba;
+}
+
+[data-palette="solarized-light"] {
+  color-scheme: light;
+  --pf-palette-deep: #e4ddc8;
+  --pf-palette-background: #eee8d5;
+  --pf-palette-surface: #fdf6e3;
+  --pf-palette-raised: #fffdf5;
+  --pf-palette-text: #002b36;
+  --pf-palette-muted: #3a6270;
+  --pf-palette-border: #d5cdb6;
+  --pf-palette-accent: #1f6fae;
+  --pf-palette-on-accent: #ffffff;
+  --pf-palette-blue: #1f8a82;
+  --pf-palette-green: #6f8000;
+  --pf-palette-red: #dc322f;
+  --pf-palette-yellow: #9a7400;
+  --pf-palette-extra: #6c71c4;
+}
+
+[data-palette="latte"] {
+  color-scheme: light;
+  --pf-palette-deep: #dce0e8;
+  --pf-palette-background: #e6e9ef;
+  --pf-palette-surface: #eff1f5;
+  --pf-palette-raised: #f7f8fa;
+  --pf-palette-text: #4c4f69;
+  --pf-palette-muted: #5c5f77;
+  --pf-palette-border: #ccd0da;
+  --pf-palette-accent: #8839ef;
+  --pf-palette-on-accent: #ffffff;
+  --pf-palette-blue: #1e66f5;
+  --pf-palette-green: #388c26;
+  --pf-palette-red: #d20f39;
+  --pf-palette-yellow: #b97316;
+  --pf-palette-extra: #179299;
+}
+
+[data-palette="paper"] {
+  color-scheme: light;
+  --pf-palette-deep: #f0ede8;
+  --pf-palette-background: #f9f9f7;
+  --pf-palette-surface: #ffffff;
+  --pf-palette-raised: #ffffff;
+  --pf-palette-text: #1a1a1a;
+  --pf-palette-muted: #4a4a4a;
+  --pf-palette-border: #e4e0da;
+  --pf-palette-accent: #b8521f;
+  --pf-palette-on-accent: #ffffff;
+  --pf-palette-blue: #2563eb;
+  --pf-palette-green: #16a34a;
+  --pf-palette-red: #dc2626;
+  --pf-palette-yellow: #d97706;
+  --pf-palette-extra: #0891b2;
+}
+
+[data-palette="rose-pine-dawn"] {
+  color-scheme: light;
+  --pf-palette-deep: #f2e9e1;
+  --pf-palette-background: #faf4ed;
+  --pf-palette-surface: #fffaf3;
+  --pf-palette-raised: #fffaf3;
+  --pf-palette-text: #575279;
+  --pf-palette-muted: #6b6496;
+  --pf-palette-border: #dfdad9;
+  --pf-palette-accent: #a5566d;
+  --pf-palette-on-accent: #ffffff;
+  --pf-palette-blue: #56949f;
+  --pf-palette-green: #286983;
+  --pf-palette-red: #c0334a;
+  --pf-palette-yellow: #b9771c;
+  --pf-palette-extra: #907aa9;
+}
+
+[data-palette="mint"] {
+  color-scheme: light;
+  --pf-palette-deep: #d4ede0;
+  --pf-palette-background: #e8f5ef;
+  --pf-palette-surface: #f6fcf9;
+  --pf-palette-raised: #ffffff;
+  --pf-palette-text: #1a3028;
+  --pf-palette-muted: #2d5040;
+  --pf-palette-border: #bde0cc;
+  --pf-palette-accent: #077a96;
+  --pf-palette-on-accent: #ffffff;
+  --pf-palette-blue: #1a6fa0;
+  --pf-palette-green: #0f7d52;
+  --pf-palette-red: #c0392b;
+  --pf-palette-yellow: #c07a00;
+  --pf-palette-extra: #6366a8;
+}
+
+:root[data-palette] {
+  --pf-background: var(--pf-palette-background);
+  --pf-surface: var(--pf-palette-surface);
+  --pf-surface-raised: var(--pf-palette-raised);
+  --pf-text: var(--pf-palette-text);
+  --pf-muted: var(--pf-palette-muted);
+  --pf-border: var(--pf-palette-border);
+  --pf-accent: var(--pf-palette-accent);
+  --pf-accent-contrast: var(--pf-palette-on-accent);
+  --pf-focus: var(--pf-palette-accent);
+  --pf-danger: var(--pf-palette-red);
+  --pf-danger-surface: color-mix(
+    in srgb,
+    var(--pf-palette-red) 16%,
+    var(--pf-palette-surface)
+  );
+  --pf-success: var(--pf-palette-green);
+  --pf-success-surface: color-mix(
+    in srgb,
+    var(--pf-palette-green) 16%,
+    var(--pf-palette-surface)
+  );
+  --pf-warning: var(--pf-palette-yellow);
+  --pf-warning-surface: color-mix(
+    in srgb,
+    var(--pf-palette-yellow) 16%,
+    var(--pf-palette-surface)
+  );
+}
+
+/* The picker: one group of swatches per mode, each a radio button. */
+.pf-palette-picker {
+  display: grid;
+  gap: 18px;
+}
+.pf-palette-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pf-palette-legend {
+  margin-block-end: 8px;
+  padding: 0;
+  color: var(--pf-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.pf-palette-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+.pf-palette-option {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  cursor: pointer;
+}
+.pf-palette-input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.pf-palette-preview {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  block-size: 56px;
+  overflow: hidden;
+  border: 1px solid var(--pf-palette-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-palette-background);
+  transition:
+    box-shadow var(--pf-motion-fast) var(--pf-ease),
+    border-color var(--pf-motion-fast) var(--pf-ease);
+}
+.pf-palette-bar {
+  display: flex;
+  gap: 4px;
+  padding-block: 6px;
+  padding-inline: 8px;
+  background: var(--pf-palette-surface);
+}
+.pf-palette-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--pf-palette-accent);
+}
+.pf-palette-dot:nth-child(2) {
+  background: var(--pf-palette-green);
+}
+.pf-palette-dot:nth-child(3) {
+  background: var(--pf-palette-red);
+}
+.pf-palette-lines {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding-inline: 8px;
+}
+.pf-palette-line {
+  inline-size: 70%;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--pf-palette-text);
+}
+.pf-palette-line:nth-child(2) {
+  inline-size: 45%;
+  background: var(--pf-palette-muted);
+}
+.pf-palette-name {
+  color: var(--pf-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.pf-palette-option:hover .pf-palette-preview {
+  border-color: var(--pf-muted);
+}
+.pf-palette-input:checked + .pf-palette-preview {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--pf-accent);
+}
+.pf-palette-input:checked ~ .pf-palette-name {
+  color: var(--pf-text);
+  font-weight: 650;
+}
+.pf-palette-input:focus-visible + .pf-palette-preview {
+  outline: 2px solid var(--pf-focus);
+  outline-offset: 3px;
+}

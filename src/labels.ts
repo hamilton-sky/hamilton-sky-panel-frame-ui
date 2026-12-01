@@ -38,6 +38,12 @@ export type PanelFrameLabels = {
   /** `{label}`: what the help button explains. */
   help: string;
   language: string;
+  paletteDark: string;
+  paletteLight: string;
+  /** Palette names that are plain words; proper names (Nord, Dracula...) stay as they are. */
+  paletteSolarizedLight: string;
+  palettePaper: string;
+  paletteMint: string;
 };
 
 const en: PanelFrameLabels = {
@@ -71,6 +77,11 @@ const en: PanelFrameLabels = {
   moreInformation: "More information",
   help: "Help: {label}",
   language: "Language",
+  paletteDark: "Dark palette",
+  paletteLight: "Light palette",
+  paletteSolarizedLight: "Solarized Light",
+  palettePaper: "Paper",
+  paletteMint: "Mint",
 };
 
 const he: PanelFrameLabels = {
@@ -104,6 +115,11 @@ const he: PanelFrameLabels = {
   moreInformation: "מידע נוסף",
   help: "עזרה: {label}",
   language: "שפה",
+  paletteDark: "ערכת צבעים כהה",
+  paletteLight: "ערכת צבעים בהירה",
+  paletteSolarizedLight: "Solarized בהיר",
+  palettePaper: "נייר",
+  paletteMint: "מנטה",
 };
 
 const ar: PanelFrameLabels = {
@@ -137,6 +153,11 @@ const ar: PanelFrameLabels = {
   moreInformation: "مزيد من المعلومات",
   help: "مساعدة: {label}",
   language: "اللغة",
+  paletteDark: "لوحة الألوان الداكنة",
+  paletteLight: "لوحة الألوان الفاتحة",
+  paletteSolarizedLight: "Solarized فاتح",
+  palettePaper: "ورق",
+  paletteMint: "نعناع",
 };
 
 const ru: PanelFrameLabels = {
@@ -170,6 +191,11 @@ const ru: PanelFrameLabels = {
   moreInformation: "Подробнее",
   help: "Справка: {label}",
   language: "Язык",
+  paletteDark: "Тёмная палитра",
+  paletteLight: "Светлая палитра",
+  paletteSolarizedLight: "Solarized светлая",
+  palettePaper: "Бумага",
+  paletteMint: "Мята",
 };
 
 const es: PanelFrameLabels = {
@@ -203,6 +229,11 @@ const es: PanelFrameLabels = {
   moreInformation: "Más información",
   help: "Ayuda: {label}",
   language: "Idioma",
+  paletteDark: "Paleta oscura",
+  paletteLight: "Paleta clara",
+  paletteSolarizedLight: "Solarized claro",
+  palettePaper: "Papel",
+  paletteMint: "Menta",
 };
 
 /** The languages the components speak out of the box. */
