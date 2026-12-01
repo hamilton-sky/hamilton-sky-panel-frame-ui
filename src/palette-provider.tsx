@@ -67,16 +67,26 @@ export function PaletteProvider({
 }: PaletteProviderProps) {
   const { theme } = useTheme();
   const palettes = useMemo(() => offeredPalettes(own), [own]);
-  const fallback = useMemo(
-    () => defaultPaletteChoice(palettes, initial),
-    [initial, palettes],
+  // The saved choice is read again only when the offered ids change, not on a new `own` array.
+  const offeredKey = palettes.map(({ mode, id }) => `${mode}:${id}`).join(" ");
+  const initialDark = initial?.dark;
+  const initialLight = initial?.light;
+  const [choice, setChoice] = useState<PaletteChoice>(() =>
+    defaultPaletteChoice(palettes, initial),
   );
-  const [choice, setChoice] = useState<PaletteChoice>(fallback);
   const [mode, setMode] = useState<PaletteMode>("light");
 
   useEffect(() => {
+    const offered = offeredKey.split(" ").map((entry) => {
+      const [paletteMode, id = ""] = entry.split(":");
+      return { mode: paletteMode as PaletteMode, id };
+    });
+    const fallback = defaultPaletteChoice(offered, {
+      dark: initialDark,
+      light: initialLight,
+    });
     const read = (value: string | null) =>
-      parsePaletteChoice(value, palettes, fallback);
+      parsePaletteChoice(value, offered, fallback);
     setChoice(read(readStoredChoice(persistence)));
     if (persistence.type !== "localStorage") return;
     const onStorage = (event: StorageEvent) => {
@@ -85,7 +95,7 @@ export function PaletteProvider({
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [fallback, palettes, persistence]);
+  }, [initialDark, initialLight, offeredKey, persistence]);
 
   useEffect(() => {
     const show = () => {

@@ -109,6 +109,23 @@ describe("PaletteProvider", () => {
   });
 });
 
+describe("PaletteProvider with a new own array each render", () => {
+  it("keeps the person's pick", () => {
+    const tree = (palettes: Palette[]) => (
+      <ThemeProvider>
+        <PaletteProvider own={palettes}>
+          <Probe />
+        </PaletteProvider>
+      </ThemeProvider>
+    );
+    const { rerender } = render(tree([...own]));
+    act(() => probe.palette?.setPalette("light", "latte"));
+    rerender(tree(own.map((palette) => ({ ...palette, name: "Renamed" }))));
+    expect(probe.palette?.choice.light).toBe("latte");
+    expect(probe.palette?.palettes[0]?.name).toBe("Renamed");
+  });
+});
+
 describe("PalettePicker", () => {
   it("offers each mode as a group of radio swatches, own palettes first", () => {
     renderPalettes();
