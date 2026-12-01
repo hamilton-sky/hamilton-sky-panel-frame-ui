@@ -23,6 +23,8 @@
   --pf-focus: var(--pf-accent);
   --pf-motion-fast: 150ms;
   --pf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* 1 in left-to-right text, -1 in right-to-left: for transforms, which have no logical form. */
+  --pf-inline-sign: 1;
 }
 
 .pf-dashboard-shell,
@@ -31,4 +33,12 @@
 .pf-auth-shell *,
 .pf-component {
   box-sizing: border-box;
+}
+
+[dir="rtl"] {
+  --pf-inline-sign: -1;
+}
+
+[dir="ltr"] {
+  --pf-inline-sign: 1;
 }

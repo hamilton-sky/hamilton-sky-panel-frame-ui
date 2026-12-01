@@ -17,9 +17,11 @@ import {
 } from "react";
 import { mergeAriaDescriptionIds } from "./aria.js";
 import { mergeRefs } from "./internal/mergeRefs.js";
+import { fillTemplate } from "./internal/template.js";
+import { useLocale } from "./locale-provider.js";
 import {
   useTooltipPosition,
-  type TooltipPlacement,
+  type LogicalTooltipPlacement,
 } from "./internal/useFloatingPosition.js";
 
 type TriggerProps = {
@@ -39,7 +41,8 @@ type TooltipProps = {
   content?: ReactNode;
   label?: string;
   children?: ReactNode;
-  placement?: TooltipPlacement;
+  /** `start` and `end` follow the text direction. */
+  placement?: LogicalTooltipPlacement;
   targetElement?: "span" | "div";
   targetClassName?: string;
   wrapperClassName?: string;
@@ -63,6 +66,7 @@ export function Tooltip({
   triggerProps,
 }: TooltipProps) {
   const tooltipId = useId();
+  const { labels, language } = useLocale();
   const descriptionId = `${tooltipId}-description`;
   const triggerRef = useRef<HTMLElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
@@ -178,7 +182,17 @@ export function Tooltip({
     trigger = (
       <button
         aria-describedby={descriptionId}
-        aria-label={`Help: ${label ?? (typeof tooltipContent === "string" ? tooltipContent : "More information")}`}
+        aria-label={fillTemplate(
+          labels.help,
+          {
+            label:
+              label ??
+              (typeof tooltipContent === "string"
+                ? tooltipContent
+                : labels.moreInformation),
+          },
+          language,
+        )}
         className={`pf-tooltip-help ${targetClassName}`.trim()}
         onBlur={handlers.onBlur}
         onClick={handleClick}

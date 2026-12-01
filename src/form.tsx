@@ -1,4 +1,5 @@
 import type { FormHTMLAttributes, ReactNode } from "react";
+import { useLocale } from "./locale-provider.js";
 import { Alert } from "./primitives.js";
 
 export type FormProps = FormHTMLAttributes<HTMLFormElement> & {
@@ -38,14 +39,18 @@ export type FilterBarProps = FormHTMLAttributes<HTMLFormElement> & {
 };
 
 export function FilterBar({
-  label = "Filters",
+  label,
   actions,
   className = "",
   children,
   ...props
 }: FilterBarProps) {
+  const { labels } = useLocale();
   return (
-    <search className={`pf-filter-bar ${className}`.trim()} aria-label={label}>
+    <search
+      className={`pf-filter-bar ${className}`.trim()}
+      aria-label={label ?? labels.filters}
+    >
       <form className="pf-filter-bar-form" {...props}>
         <div className="pf-filter-bar-fields">{children}</div>
         {actions ? (

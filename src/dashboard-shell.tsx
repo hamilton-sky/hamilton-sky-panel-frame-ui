@@ -8,6 +8,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { useLocale } from "./locale-provider.js";
 import { Tooltip } from "./tooltip.js";
 
 export type DashboardShellProps = {
@@ -32,6 +33,7 @@ export function DashboardShell({
   contentAsMain = true,
   children,
 }: DashboardShellProps) {
+  const { labels } = useLocale();
   const [isMobile, setIsMobile] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarVisible, setSidebarVisible] = useState(true);
@@ -133,10 +135,10 @@ export function DashboardShell({
   }
 
   const sidebarBrandLabel = isMobile
-    ? "Close navigation"
+    ? labels.closeNavigation
     : sidebarVisible
-      ? "Collapse sidebar"
-      : "Expand sidebar";
+      ? labels.collapseSidebar
+      : labels.expandSidebar;
   const sidebarContentsCollapsed = !isMobile && !sidebarVisible;
 
   return (
@@ -146,18 +148,18 @@ export function DashboardShell({
       data-sidebar-visible={sidebarVisible ? "true" : "false"}
     >
       <a
-        aria-label="Skip to main content"
+        aria-label={labels.skipToContent}
         className="pf-skip-link"
         href="#pf-main-content"
         inert={isMobile && mobileOpen}
       >
-        Skip to main content
+        {labels.skipToContent}
       </a>
       {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: The sidebar becomes a dialog only while the mobile drawer is open. */}
       <aside
         ref={sidebarRef}
         aria-hidden={isMobile && !mobileOpen ? true : undefined}
-        aria-label="Primary navigation"
+        aria-label={labels.primaryNavigation}
         aria-modal={isMobile && mobileOpen ? true : undefined}
         className="pf-sidebar"
         id="pf-dashboard-sidebar"
@@ -167,7 +169,7 @@ export function DashboardShell({
         tabIndex={-1}
       >
         <div className="pf-sidebar-brand">
-          <Tooltip label={sidebarBrandLabel} placement="right">
+          <Tooltip label={sidebarBrandLabel} placement="end">
             <button
               aria-controls="pf-dashboard-sidebar"
               aria-expanded={isMobile ? mobileOpen : sidebarVisible}
@@ -210,7 +212,7 @@ export function DashboardShell({
 
       {isMobile && mobileOpen ? (
         <button
-          aria-label="Close dashboard navigation"
+          aria-label={labels.closeNavigationBackdrop}
           className="pf-sidebar-backdrop"
           onClick={closeDrawer}
           tabIndex={-1}
@@ -227,7 +229,9 @@ export function DashboardShell({
           <button
             aria-controls="pf-dashboard-sidebar"
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-label={
+              mobileOpen ? labels.closeNavigation : labels.openNavigation
+            }
             className="pf-mobile-menu-button"
             onClick={() => setMobileOpen((open) => !open)}
             ref={triggerRef}

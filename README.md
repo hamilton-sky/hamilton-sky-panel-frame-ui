@@ -147,9 +147,77 @@ import { Checkbox, FilterBar, Form, Pagination, Table, TextArea, TextField } fro
 
 `Form` shows a form-level error (for example a 400 or 409 response) above its fields. `DescriptionList` lays out label and value pairs for a detail page. `Checkbox` and `TextArea` take the same `label`, `hint` and `error` props as `TextField`.
 
+## Languages and right-to-left
+
+Every stylesheet uses logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`), so a page with `dir="rtl"` mirrors without extra CSS: the sidebar moves to the right, the mobile drawer slides in from the right, menus line up on the right, and `Tooltip`'s `start` and `end` placements follow the text direction. Keep new styles logical; a test fails on `left` or `right`.
+
+`LocaleProvider` holds the interface language. It sets `lang` and `dir` on `<html>`, gives every component its own words in that language (built in: English, Hebrew, Arabic, Russian and Spanish), and remembers the choice. Until the person picks one, it follows the browser's languages. `LanguageControl` is the picker, and `getLanguageBootstrapScript` sets `lang` and `dir` before the first paint so a right-to-left page never flashes left to right. Without a provider, the components speak English as before.
+
+```tsx
+import {
+  LanguageControl,
+  LocaleProvider,
+  getLanguageBootstrapScript,
+} from "panel-frame-ui";
+
+const languages = ["en", "he", "ar", "ru", "es"];
+// `cookie` also writes the choice to a cookie, so server-rendered pages can use it.
+const languagePersistence = {
+  type: "localStorage",
+  key: "my-app-language",
+  cookie: "my-app-language",
+} as const;
+const initialLanguageScript = getLanguageBootstrapScript(languagePersistence, {
+  languages,
+});
+
+<LocaleProvider languages={languages} persistence={languagePersistence}>
+  <App />
+  <LanguageControl />
+</LocaleProvider>;
+```
+
+Pass `labels` to add a language the components do not know yet or to change a word (`labels={{ fr: { cancel: "Annuler", ... } }}`), and `names` to change how the picker names a language. Server-rendered apps pass `initialLanguage` (read from the cookie) so hydration matches.
+
+An app keeps its own words with `createMessages` and `useMessages`. The source language holds every key; type each translation as `MessageCatalog<Key>` and TypeScript refuses a missing or unknown key. `{name}` slots are filled in (numbers in the language's own digits), and a message can have plural forms chosen with `Intl.PluralRules`, including Hebrew's and Arabic's dual forms.
+
+```tsx
+import {
+  createMessages,
+  useMessages,
+  type MessageCatalog,
+} from "panel-frame-ui";
+
+const en = {
+  "inbox.title": "Inbox",
+  "inbox.count": { one: "{count} item", other: "{count} items" },
+} as const satisfies MessageCatalog;
+type Key = keyof typeof en;
+const he: MessageCatalog<Key> = {
+  "inbox.title": "תיבה נכנסת",
+  "inbox.count": {
+    one: "פריט אחד",
+    two: "שני פריטים",
+    other: "{count} פריטים",
+  },
+};
+export const messages = createMessages<Key>({ en, he });
+
+function InboxTitle({ count }: { count: number }) {
+  const t = useMessages(messages);
+  return (
+    <h1>
+      {t("inbox.title")} · {t("inbox.count", { count })}
+    </h1>
+  );
+}
+```
+
+Outside React, `messages.translate(language, key, values)` does the same. Show people's own content with `dir="auto"` so a Hebrew note reads right to left inside an English page and the other way round.
+
 ## Components
 
-The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, and `getThemeBootstrapScript`.
+The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, `getThemeBootstrapScript`, `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect`, `getLanguageBootstrapScript`, `createMessages`, and `useMessages`.
 
 React and React DOM are peer dependencies. The package does not depend on Next.js; pass framework links as React children in the app-owned navigation.
 

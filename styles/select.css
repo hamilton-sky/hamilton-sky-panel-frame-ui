@@ -31,7 +31,7 @@
   background: var(--pf-surface);
   font: inherit;
   font-size: 14px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     background-color var(--pf-motion-fast) ease,
@@ -161,7 +161,7 @@
   background: transparent;
   font: inherit;
   font-size: 13px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -202,7 +202,7 @@
 
 .pf-select-check {
   flex: 0 0 auto;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--pf-accent);
 }
 
@@ -246,7 +246,9 @@
   pointer-events: none !important;
 }
 
-.pf-theme-select {
+/* The theme and language pickers are toolbar controls: a small label beside a compact picker. */
+.pf-theme-select,
+.pf-language-select {
   display: inline-flex;
   min-width: 0;
   align-items: center;
@@ -255,7 +257,8 @@
   font-size: 12px;
 }
 
-.pf-theme-select .pf-select-label {
+.pf-theme-select .pf-select-label,
+.pf-language-select .pf-select-label {
   color: inherit;
   font-size: inherit;
   font-weight: 450;
@@ -263,11 +266,13 @@
   white-space: nowrap;
 }
 
-.pf-theme-select .pf-select {
+.pf-theme-select .pf-select,
+.pf-language-select .pf-select {
   min-width: 0;
 }
 
-.pf-theme-select .pf-select-trigger {
+.pf-theme-select .pf-select-trigger,
+.pf-language-select .pf-select-trigger {
   width: auto;
   min-height: 34px;
   padding: 5px 9px;
