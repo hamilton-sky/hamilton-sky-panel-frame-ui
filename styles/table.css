@@ -14,7 +14,8 @@
 }
 
 .pf-table-caption {
-  padding: 14px 16px 4px;
+  padding: calc(14px * var(--pf-density, 1)) calc(16px * var(--pf-density, 1))
+    calc(4px * var(--pf-density, 1));
   color: var(--pf-text);
   font-size: 15px;
   font-weight: 700;
@@ -23,7 +24,7 @@
 
 .pf-table th,
 .pf-table td {
-  padding: 11px 16px;
+  padding: calc(11px * var(--pf-density, 1)) calc(16px * var(--pf-density, 1));
   border-bottom: 1px solid var(--pf-border);
   text-align: start;
   vertical-align: middle;
@@ -51,7 +52,7 @@
 }
 
 .pf-table-empty td {
-  padding: 28px 16px;
+  padding: calc(28px * var(--pf-density, 1)) calc(16px * var(--pf-density, 1));
   color: var(--pf-muted);
   text-align: center;
 }

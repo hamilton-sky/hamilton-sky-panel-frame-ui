@@ -8,7 +8,9 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
+import { type HTMLMotionProps, motion } from "motion/react";
 import { mergeAriaDescriptionIds } from "./aria.js";
+import { enterMotion, useMotionLevel } from "./motion.js";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 
@@ -56,13 +58,14 @@ export function Alert({
 }: HTMLAttributes<HTMLDivElement> & {
   tone?: "info" | "success" | "warning" | "error";
 }) {
-  return (
-    <div
-      className={`pf-alert pf-alert-${tone} ${className}`.trim()}
-      role={tone === "error" ? "alert" : "status"}
-      {...props}
-    />
-  );
+  const enter = enterMotion(useMotionLevel(), "item");
+  const alertProps = {
+    className: `pf-alert pf-alert-${tone} ${className}`.trim(),
+    role: tone === "error" ? "alert" : "status",
+    ...props,
+  };
+  if (!enter) return <div {...alertProps} />;
+  return <motion.div {...(alertProps as HTMLMotionProps<"div">)} {...enter} />;
 }
 
 type FieldOwnProps = {
@@ -243,14 +246,21 @@ export function EmptyState({
   description?: ReactNode;
   action?: ReactNode;
 }) {
-  return (
-    <section className="pf-empty-state">
+  const enter = enterMotion(useMotionLevel(), "item");
+  const content = (
+    <>
       <h2>{title}</h2>
       {description ? (
         <div className="pf-empty-description">{description}</div>
       ) : null}
       {action ? <div className="pf-empty-action">{action}</div> : null}
-    </section>
+    </>
+  );
+  if (!enter) return <section className="pf-empty-state">{content}</section>;
+  return (
+    <motion.section className="pf-empty-state" {...enter}>
+      {content}
+    </motion.section>
   );
 }
 

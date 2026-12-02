@@ -171,6 +171,26 @@ import { Checkbox, FilterBar, Form, Pagination, Table, TextArea, TextField } fro
 
 `Form` shows a form-level error (for example a 400 or 409 response) above its fields. `DescriptionList` lays out label and value pairs for a detail page. `Checkbox` and `TextArea` take the same `label`, `hint` and `error` props as `TextField`.
 
+## Motion and theme tokens
+
+Components animate with [Motion](https://motion.dev) only inside a `MotionProvider`, so an app
+without one renders exactly as before. `level` is `none`, `subtle` (pages, dialogs, alerts and
+empty states fade in) or `full` (they also rise or scale, and table rows stagger in). A person
+whose system asks for reduced motion always gets `none`.
+
+```tsx
+import { MotionProvider, PageTransition } from "panel-frame-ui";
+
+<MotionProvider level="subtle">
+  <PageTransition transitionKey={pathname}>{page}</PageTransition>
+</MotionProvider>;
+```
+
+Beyond colour, a theme can set `--pf-density` (every padding and gap is multiplied by it),
+`--pf-font` and the `--pf-radius-*` tokens, or use the presets on `<html>` or any container:
+`data-pf-density="compact|comfortable|spacious"`, `data-pf-shape="sharp|rounded|pill"` and
+`data-pf-font="system|serif|mono|rounded"`.
+
 ## Languages and right-to-left
 
 Every stylesheet uses logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`), so a page with `dir="rtl"` mirrors without extra CSS: the sidebar moves to the right, the mobile drawer slides in from the right, menus line up on the right, and `Tooltip`'s `start` and `end` placements follow the text direction. Keep new styles logical; a test fails on `left` or `right`.

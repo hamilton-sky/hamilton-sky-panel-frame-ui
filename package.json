@@ -82,5 +82,8 @@
       "src/index.ts",
       "scripts/link-local.mjs"
     ]
+  },
+  "dependencies": {
+    "motion": "^12.43.0"
   }
 }

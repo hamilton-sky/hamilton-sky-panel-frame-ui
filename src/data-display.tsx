@@ -58,7 +58,11 @@ export function Pagination({
       >
         {labels.previousPage}
       </Button>
-      <span className="pf-pagination-status" aria-live="polite">
+      <span
+        className="pf-pagination-status"
+        aria-live="polite"
+        data-pagination-status=""
+      >
         {pageCount !== undefined
           ? fillTemplate(
               labels.pageStatus,

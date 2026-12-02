@@ -1,13 +1,16 @@
 "use client";
 
 import {
+  type ButtonHTMLAttributes,
   useEffect,
   useId,
   useRef,
   type ReactNode,
   type RefObject,
 } from "react";
+import { motion } from "motion/react";
 import { useLocale } from "./locale-provider.js";
+import { enterMotion, useMotionLevel } from "./motion.js";
 import { Button, type ButtonVariant } from "./primitives.js";
 
 export type DialogProps = {
@@ -48,6 +51,7 @@ export function Dialog({
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const openRef = useRef(open);
   openRef.current = open;
+  const enter = enterMotion(useMotionLevel(), "panel");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -98,7 +102,12 @@ export function Dialog({
       role={role}
       tabIndex={-1}
     >
-      <div className="pf-dialog-panel">
+      <motion.div
+        className="pf-dialog-panel"
+        // Keyed on `open`, so the entrance plays each time the dialog opens.
+        key={open ? "open" : "closed"}
+        {...(enter && open ? enter : {})}
+      >
         <header className="pf-dialog-header">
           <div className="pf-dialog-heading">
             <h2 id={titleId}>{title}</h2>
@@ -116,7 +125,7 @@ export function Dialog({
           ) : null}
         </header>
         {children ? <div className="pf-dialog-body">{children}</div> : null}
-      </div>
+      </motion.div>
     </dialog>
   );
 }
@@ -135,6 +144,9 @@ export type ConfirmDialogProps = Omit<DialogProps, "children" | "role"> & {
   cancelDisabled?: boolean;
   onConfirm: () => void;
   onCancel?: () => void;
+  /** Extra attributes for the confirm button, such as a data-testid. */
+  confirmButtonProps?: ButtonHTMLAttributes<HTMLButtonElement> &
+    Record<`data-${string}`, string | undefined>;
 };
 
 export function ConfirmDialog({
@@ -146,6 +158,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   onOpenChange,
+  confirmButtonProps,
   ...dialogProps
 }: ConfirmDialogProps) {
   const { labels } = useLocale();
@@ -161,6 +174,7 @@ export function ConfirmDialog({
           {cancelLabel ?? labels.cancel}
         </Button>
         <Button
+          {...confirmButtonProps}
           disabled={confirmDisabled}
           onClick={onConfirm}
           variant={confirmVariant}
