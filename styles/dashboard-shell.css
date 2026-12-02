@@ -17,7 +17,7 @@
   z-index: 100;
   top: 12px;
   inset-inline-start: 12px;
-  padding: 10px 14px;
+  padding: calc(10px * var(--pf-density, 1)) calc(14px * var(--pf-density, 1));
   border-radius: var(--pf-radius-sm);
   color: var(--pf-accent-contrast);
   background: var(--pf-accent);
@@ -38,7 +38,8 @@
   height: 100vh;
   min-height: 520px;
   flex-direction: column;
-  padding: 20px 14px 14px;
+  padding: calc(20px * var(--pf-density, 1)) calc(14px * var(--pf-density, 1))
+    calc(14px * var(--pf-density, 1));
   overflow-y: auto;
   border-inline-end: 1px solid var(--pf-border);
   color: var(--pf-text);
@@ -49,14 +50,14 @@
   display: flex;
   min-height: 46px;
   align-items: center;
-  padding: 0 10px 17px;
+  padding: 0 calc(10px * var(--pf-density, 1)) calc(17px * var(--pf-density, 1));
 }
 
 .pf-sidebar-brand-toggle {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--pf-density, 1));
   border: 0;
   border-radius: var(--pf-radius-sm);
   color: inherit;
@@ -107,7 +108,7 @@
   display: inline-flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--pf-density, 1));
   color: inherit;
   font-size: 17px;
   font-weight: 720;
@@ -121,7 +122,7 @@
 
 .pf-sidebar-context > div {
   display: grid;
-  gap: 8px;
+  gap: calc(8px * var(--pf-density, 1));
 }
 
 .pf-sidebar-context > div > :where(a, form, div) {
@@ -131,12 +132,12 @@
 .pf-sidebar-navigation {
   display: grid;
   align-content: start;
-  gap: 4px;
+  gap: calc(4px * var(--pf-density, 1));
 }
 
 .pf-sidebar-group {
   display: grid;
-  gap: 4px;
+  gap: calc(4px * var(--pf-density, 1));
   margin: 12px 0 8px;
 }
 
@@ -153,8 +154,8 @@
   display: flex;
   min-height: 40px;
   align-items: center;
-  gap: 11px;
-  padding: 8px 10px;
+  gap: calc(11px * var(--pf-density, 1));
+  padding: calc(8px * var(--pf-density, 1)) calc(10px * var(--pf-density, 1));
   border: 1px solid transparent;
   border-radius: var(--pf-radius-sm);
   color: var(--pf-muted);
@@ -193,8 +194,9 @@
 
 .pf-sidebar-footer {
   display: grid;
-  gap: 10px;
-  padding: 12px 8px 2px;
+  gap: calc(10px * var(--pf-density, 1));
+  padding: calc(12px * var(--pf-density, 1)) calc(8px * var(--pf-density, 1))
+    calc(2px * var(--pf-density, 1));
   border-top: 1px solid var(--pf-border);
 }
 
@@ -233,8 +235,13 @@
   min-height: 58px;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
-  padding: 8px clamp(18px, 3vw, 42px);
+  gap: calc(12px * var(--pf-density, 1));
+  padding: calc(8px * var(--pf-density, 1))
+    clamp(
+      calc(18px * var(--pf-density, 1)),
+      3vw,
+      calc(42px * var(--pf-density, 1))
+    );
   border-bottom: 1px solid var(--pf-border);
   background: color-mix(in srgb, var(--pf-background) 92%, transparent);
   backdrop-filter: blur(14px);
@@ -245,7 +252,7 @@
   flex: 1 1 auto;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--pf-density, 1));
 }
 
 .pf-toolbar-title {
@@ -290,5 +297,9 @@
   width: min(100%, var(--pf-content-width));
   min-width: 0;
   margin: 0 auto;
-  padding: clamp(20px, 3vw, 42px);
+  padding: clamp(
+    calc(20px * var(--pf-density, 1)),
+    3vw,
+    calc(42px * var(--pf-density, 1))
+  );
 }

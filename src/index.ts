@@ -104,3 +104,14 @@ export { ThemeControl, ThemeProvider, useTheme } from "./theme-provider.js";
 export type { ThemePersistence, ThemeSystemMode } from "./theme-types.js";
 export { ThemeSelect, type ThemeChoice } from "./theme-select.js";
 export { Tooltip } from "./tooltip.js";
+export {
+  MotionProvider,
+  PageTransition,
+  Reveal,
+  enterMotion,
+  useMotionLevel,
+  type MotionLevel,
+  type MotionProviderProps,
+  type PageTransitionProps,
+  type RevealProps,
+} from "./motion.js";

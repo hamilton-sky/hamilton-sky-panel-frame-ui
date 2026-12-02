@@ -1,6 +1,8 @@
+import { motion } from "motion/react";
 import type { HTMLAttributes, Key, ReactNode } from "react";
 import type { PanelFrameLabels } from "./labels.js";
 import { useLocale } from "./locale-provider.js";
+import { enterMotion, useMotionLevel } from "./motion.js";
 
 export type TableColumn<Row> = {
   /** Stable id for the column. Also the default property read from each row. */
@@ -47,6 +49,8 @@ export function Table<Row>({
   ...tableProps
 }: TableProps<Row>) {
   const { labels } = useLocale();
+  // Rows stagger in only at `full`; at `subtle` the page around the table already fades.
+  const level = useMotionLevel();
   return (
     <div className="pf-table-wrap">
       <table className={`pf-table ${className}`.trim()} {...tableProps}>
@@ -74,17 +78,24 @@ export function Table<Row>({
               <td colSpan={columns.length}>{empty ?? labels.emptyTable}</td>
             </tr>
           ) : (
-            rows.map((row) => (
-              <tr key={rowKey(row)}>
-                {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? "start"}>
-                    {column.cell
-                      ? column.cell(row)
-                      : defaultCell(row, column.key, labels)}
-                  </td>
-                ))}
-              </tr>
-            ))
+            rows.map((row, index) => {
+              const cells = columns.map((column) => (
+                <td key={column.key} data-align={column.align ?? "start"}>
+                  {column.cell
+                    ? column.cell(row)
+                    : defaultCell(row, column.key, labels)}
+                </td>
+              ));
+              const enter =
+                level === "full" ? enterMotion(level, "item", index) : null;
+              return enter ? (
+                <motion.tr key={rowKey(row)} {...enter}>
+                  {cells}
+                </motion.tr>
+              ) : (
+                <tr key={rowKey(row)}>{cells}</tr>
+              );
+            })
           )}
         </tbody>
       </table>
