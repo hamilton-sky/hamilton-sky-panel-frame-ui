@@ -259,9 +259,25 @@ function InboxTitle({ count }: { count: number }) {
 
 Outside React, `messages.translate(language, key, values)` does the same. Show people's own content with `dir="auto"` so a Hebrew note reads right to left inside an English page and the other way round.
 
+## Icons
+
+`Icon` draws one [Lucide](https://lucide.dev) icon in the current text colour. Import the glyphs you use from `lucide-react` (a dependency of this package), so the bundle keeps only those:
+
+```tsx
+import { Calendar, Plus } from "lucide-react";
+import { Button, EmptyState, Icon } from "panel-frame-ui";
+
+<Icon icon={Calendar} />                         // 16px, decorative (aria-hidden)
+<Icon icon={Calendar} label="Due date" size="lg" /> // role="img", named
+<Button icon={Plus}>New booking</Button>          // the text stays the button's name
+<EmptyState icon={Calendar} title="No bookings yet" />
+```
+
+Sizes are `sm` (14), `md` (16, the default), `lg` (20), `xl` (32) or a number of px. An icon is decoration unless it has a `label`; give it one only when no text beside it says the same thing. Lucide is ISC licensed; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
 ## Components
 
-The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, `getThemeBootstrapScript`, `PaletteProvider`, `PalettePicker`, `usePalette`, `getPaletteBootstrapScript`, `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect`, `getLanguageBootstrapScript`, `createMessages`, and `useMessages`.
+The package exports `DashboardShell`, `AuthShell`, `AuthCard`, `Button`, `Icon`, `Card`, `Badge`, `Alert`, `Field`, `TextField`, `TextArea`, `SelectField`, `Checkbox`, `Table`, `Pagination`, `DescriptionList`, `Form`, `FilterBar`, `EmptyState`, `Skeleton`, `PageHeader`, `Select`, `ContextSwitcher`, `Dialog`, `AlertDialog`, `ConfirmDialog`, `Tooltip`, `ThemeProvider`, `ThemeControl`, `ThemeSelect`, `useTheme`, `getThemeBootstrapScript`, `PaletteProvider`, `PalettePicker`, `usePalette`, `getPaletteBootstrapScript`, `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect`, `getLanguageBootstrapScript`, `createMessages`, and `useMessages`.
 
 React and React DOM are peer dependencies. The package does not depend on Next.js; pass framework links as React children in the app-owned navigation.
 
@@ -279,4 +295,4 @@ The npm package is published publicly with npm trusted publishing from `.github/
 
 ## License
 
-Panel Frame UI is available under the MIT License. See [LICENSE](./LICENSE).
+Panel Frame UI is available under the MIT License. See [LICENSE](./LICENSE). The Lucide icons it draws are under the ISC License; see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
