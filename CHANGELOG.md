@@ -1,5 +1,15 @@
 # panel-frame-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 821ae9b: Add named color palettes. `PaletteProvider` keeps a preferred dark and light palette and shows the one for the current theme; `PalettePicker` renders them as swatches; `getPaletteBootstrapScript` applies the saved one before paint. Ten palettes ship in `styles/palettes.css` (Nord, Mocha, Solarized, Dracula, Rosé Pine, Solarized Light, Latte, Paper, Rosé Pine Dawn, Mint), and an app's own look can be offered first as its default.
+- 0156ead: Support right-to-left languages and switching the interface language. Stylesheets use logical properties, so `dir="rtl"` mirrors the shell, drawer, menus and tooltips (`Tooltip` takes `start` and `end`). Add `LocaleProvider`, `useLocale`, `LanguageControl`, `LanguageSelect` and `getLanguageBootstrapScript`; components take their built-in words from the provider, in English, Hebrew, Arabic, Russian or Spanish, and stay English without one. Add `createMessages` and `useMessages` for an app's own typed string catalogs, and an optional `cookie` mirror on localStorage persistence.
+- 9a38c04: Add `Icon`, which draws a Lucide icon (ISC) at the panel-frame sizes, and `icon` props on `Button` and `EmptyState`.
+- 2bf131c: Add Motion animations behind a `MotionProvider` (levels none, subtle, full; reduced motion respected), `PageTransition` and `Reveal`; scale spacing with `--pf-density` and add density, shape and font presets; let `ConfirmDialog` pass attributes to its confirm button; mark the pagination status with `data-pagination-status`.
+- 1d3975e: Add `Table`, `Checkbox`, `TextArea`, `Pagination`, `DescriptionList`, `Form` and `FilterBar` for list, detail and form pages.
+
 ## 0.2.5
 
 ### Patch Changes
