@@ -10,6 +10,7 @@ import {
 } from "react";
 import { type HTMLMotionProps, motion } from "motion/react";
 import { mergeAriaDescriptionIds } from "./aria.js";
+import { Icon, type IconGlyph } from "./icon.js";
 import { enterMotion, useMotionLevel } from "./motion.js";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
@@ -18,14 +19,23 @@ export function Button({
   variant = "primary",
   className = "",
   type = "button",
+  icon,
+  children,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  /** A decorative icon before the text; the text stays the button's name. */
+  icon?: IconGlyph;
+}) {
   return (
     <button
       className={`pf-button pf-button-${variant} ${className}`.trim()}
       type={type}
       {...props}
-    />
+    >
+      {icon ? <Icon icon={icon} /> : null}
+      {children}
+    </button>
   );
 }
 
@@ -241,14 +251,22 @@ export function EmptyState({
   title,
   description,
   action,
+  icon,
 }: {
   title: string;
   description?: ReactNode;
   action?: ReactNode;
+  /** A decorative icon above the title. */
+  icon?: IconGlyph;
 }) {
   const enter = enterMotion(useMotionLevel(), "item");
   const content = (
     <>
+      {icon ? (
+        <span className="pf-empty-icon">
+          <Icon icon={icon} size="xl" />
+        </span>
+      ) : null}
       <h2>{title}</h2>
       {description ? (
         <div className="pf-empty-description">{description}</div>

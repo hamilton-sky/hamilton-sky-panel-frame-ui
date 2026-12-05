@@ -173,6 +173,16 @@
   text-align: center;
 }
 
+.pf-empty-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  color: var(--pf-accent);
+  background: color-mix(in srgb, var(--pf-accent) 10%, var(--pf-surface));
+}
+
 .pf-empty-state h2 {
   margin: 0;
   font-size: 20px;
@@ -389,4 +399,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: calc(4px * var(--pf-density, 1));
   }
+}
+
+.pf-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.125em;
 }

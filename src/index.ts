@@ -40,6 +40,13 @@ export {
   type SelectOption,
   type SelectVariant,
 } from "./select.js";
+export {
+  Icon,
+  iconSizes,
+  type IconGlyph,
+  type IconProps,
+  type IconSize,
+} from "./icon.js";
 export { Table, type TableColumn, type TableProps } from "./table.js";
 export {
   FilterBar,
